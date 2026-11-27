@@ -1,0 +1,465 @@
+.evaluator-detail-page {
+  display: grid;
+  gap: 14px;
+}
+
+.evaluator-detail-back {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 0;
+  border: 0;
+  color: #315a96;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.evaluator-detail-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #e1e7ef;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgb(15 23 42 / 4%);
+}
+
+.evaluator-detail-title-row,
+.evaluator-final-report > header,
+.evaluator-evaluation-form > header,
+.evaluator-criterion-heading,
+.evaluator-evaluation-actions {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.evaluator-detail-code,
+.evaluator-evaluation-form > header > div:first-child > span {
+  color: #4873ad;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.evaluator-detail-title-row h2 {
+  margin: 5px 0 6px;
+  color: #1d2b42;
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.evaluator-detail-title-row p,
+.evaluator-evaluation-form > header p {
+  margin: 0;
+  color: #758197;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.evaluator-detail-ready {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  border-radius: 999px;
+  color: #18764d;
+  background: #eaf8f0;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.evaluator-detail-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.evaluator-detail-facts > div {
+  display: grid;
+  grid-template-columns: 19px minmax(0, 1fr);
+  gap: 3px 7px;
+  padding: 11px;
+  border: 1px solid #edf1f6;
+  border-radius: 8px;
+  background: #fbfcfe;
+}
+
+.evaluator-detail-facts svg {
+  grid-row: span 2;
+  color: #6280a8;
+}
+
+.evaluator-detail-facts span {
+  color: #78869a;
+  font-size: 10px;
+}
+
+.evaluator-detail-facts strong {
+  overflow: hidden;
+  color: #35465e;
+  font-size: 11px;
+  text-overflow: ellipsis;
+}
+
+.evaluator-detail-description {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #edf1f6;
+}
+
+.evaluator-detail-description h3,
+.evaluator-detail-review-note strong {
+  margin: 0 0 6px;
+  color: #35465e;
+  font-size: 12px;
+}
+
+.evaluator-detail-description p,
+.evaluator-final-report > p,
+.evaluator-detail-review-note p {
+  margin: 0;
+  color: #58677c;
+  font-size: 12px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
+.evaluator-final-report > header {
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.evaluator-final-report > header > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #416a9d;
+}
+
+.evaluator-final-report > header h2 {
+  margin: 0;
+  color: #273851;
+  font-size: 14px;
+}
+
+.evaluator-final-report > header > span,
+.evaluator-final-report > small {
+  color: #7a879a;
+  font-size: 11px;
+}
+
+.evaluator-detail-muted {
+  color: #8793a4 !important;
+}
+
+.evaluator-detail-review-note {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-left: 3px solid #8eadd3;
+  border-radius: 0 7px 7px 0;
+  background: #f5f8fc;
+}
+
+.evaluator-final-report > small {
+  display: block;
+  margin-top: 11px;
+}
+
+.evaluator-evaluation-form > header {
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.evaluator-evaluation-form > header h2 {
+  margin: 4px 0 5px;
+  color: #1f2e45;
+  font-size: 16px;
+}
+
+.evaluator-detail-score-preview {
+  display: grid;
+  flex: 0 0 auto;
+  gap: 3px;
+  min-width: 132px;
+  padding: 10px 12px;
+  border: 1px solid #d6e5f7;
+  border-radius: 9px;
+  background: #f5f9ff;
+  text-align: right;
+}
+
+.evaluator-detail-score-preview span {
+  color: #71819a;
+  font-size: 10px;
+}
+
+.evaluator-detail-score-preview strong {
+  color: #285d9f;
+  font-size: 20px;
+}
+
+.evaluator-criteria-list {
+  display: grid;
+  gap: 9px;
+}
+
+.evaluator-criterion {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 145px;
+  align-items: center;
+  gap: 16px;
+  padding: 13px;
+  border: 1px solid #e8edf4;
+  border-radius: 9px;
+}
+
+.evaluator-criterion-heading h3 {
+  margin: 0;
+  color: #35465e;
+  font-size: 12px;
+}
+
+.evaluator-criterion-heading p {
+  margin: 4px 0 0;
+  color: #7a8799;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.evaluator-criterion-heading > span {
+  flex: 0 0 auto;
+  padding: 5px 7px;
+  border-radius: 6px;
+  color: #416a9d;
+  background: #edf4fd;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.evaluator-criterion > label {
+  display: grid;
+  gap: 5px;
+  color: #66758a;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.evaluator-criterion-input {
+  display: flex;
+  height: 36px;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid #dce4ee;
+  border-radius: 7px;
+  background: #fff;
+}
+
+.evaluator-criterion-input:focus-within {
+  border-color: #76a3e6;
+  outline: 3px solid rgb(59 130 246 / 12%);
+}
+
+.evaluator-criterion-input input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0 7px;
+  border: 0;
+  outline: 0;
+  color: #2c3d55;
+  font: inherit;
+  font-size: 12px;
+}
+
+.evaluator-criterion-input > span {
+  padding-right: 8px;
+  color: #8a96a7;
+  font-size: 10px;
+}
+
+.evaluator-detail-text-field {
+  display: grid;
+  gap: 6px;
+  margin-top: 14px;
+  color: #46566d;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.evaluator-detail-text-field small {
+  color: #8b97a8;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.evaluator-detail-text-field textarea {
+  width: 100%;
+  min-height: 80px;
+  padding: 10px 11px;
+  resize: vertical;
+  border: 1px solid #dce4ee;
+  border-radius: 8px;
+  color: #33445b;
+  background: #fff;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.evaluator-detail-text-field textarea:focus {
+  border-color: #76a3e6;
+  outline: 3px solid rgb(59 130 246 / 12%);
+}
+
+.evaluator-detail-inline-error {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  color: #9b2828;
+  background: #fff7f7;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.evaluator-evaluation-actions {
+  justify-content: flex-end;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #edf1f6;
+}
+
+.evaluator-detail-secondary,
+.evaluator-detail-submit {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 13px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.evaluator-detail-secondary {
+  border: 1px solid #dce4ee;
+  color: #5e6d82;
+  background: #fff;
+}
+
+.evaluator-detail-submit {
+  border: 1px solid #24599e;
+  color: #fff;
+  background: #285f9f;
+}
+
+.evaluator-detail-submit:hover:not(:disabled) {
+  background: #1e4f88;
+}
+
+.evaluator-detail-submit:disabled,
+.evaluator-detail-secondary:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+.evaluator-detail-state {
+  display: flex;
+  min-height: 270px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #778499;
+  font-size: 12px;
+  text-align: center;
+}
+
+.evaluator-detail-state > svg {
+  animation: evaluator-detail-spin 1s linear infinite;
+}
+
+.evaluator-detail-load-error strong {
+  max-width: 460px;
+  color: #9b2828;
+}
+
+.evaluator-detail-load-error button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+  padding: 8px 10px;
+  border: 1px solid #dce4ee;
+  border-radius: 7px;
+  color: #315a96;
+  background: #fff;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@keyframes evaluator-detail-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 760px) {
+  .evaluator-detail-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .evaluator-detail-title-row,
+  .evaluator-evaluation-form > header {
+    flex-direction: column;
+  }
+
+  .evaluator-detail-score-preview {
+    width: 100%;
+    text-align: left;
+  }
+}
+
+@media (max-width: 560px) {
+  .evaluator-detail-card {
+    padding: 14px;
+  }
+
+  .evaluator-detail-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .evaluator-criterion {
+    grid-template-columns: 1fr;
+  }
+
+  .evaluator-criterion > label {
+    max-width: 180px;
+  }
+
+  .evaluator-final-report > header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .evaluator-evaluation-actions {
+    flex-direction: column-reverse;
+  }
+
+  .evaluator-detail-secondary,
+  .evaluator-detail-submit {
+    width: 100%;
+  }
+}

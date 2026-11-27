@@ -1,0 +1,54 @@
+.staff-notification-list {
+  display: grid;
+  padding: 6px 18px 14px;
+}
+
+.staff-notification-list article {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) 8px;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 4px;
+  border-bottom: 1px solid #edf1f6;
+}
+
+.staff-notification-list article:last-child {
+  border-bottom: 0;
+}
+
+.staff-notification-list article > span {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 10px;
+  color: #2563eb;
+  background: #eef4ff;
+}
+
+.staff-notification-list article.is-unread {
+  background: linear-gradient(90deg, #f8fbff 0, transparent 72%);
+}
+
+.staff-notification-list article div {
+  display: grid;
+  gap: 3px;
+}
+
+.staff-notification-list article strong {
+  color: #34445a;
+  font-size: 11px;
+}
+
+.staff-notification-list article small,
+.staff-notification-list article time {
+  color: #7a8799;
+  font-size: 9px;
+}
+
+.staff-notification-list article i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3478ed;
+}

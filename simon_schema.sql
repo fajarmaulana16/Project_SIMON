@@ -11,10 +11,9 @@ USE simon;
 
 SET FOREIGN_KEY_CHECKS = 0;
 DROP VIEW IF EXISTS v_monitoring_deadline;
-DROP VIEW IF EXISTS v_ringkasan_proyek;
-DROP TABLE IF EXISTS notifikasi, ringkasan_evaluasi, evaluasi_nilai,
+DROP TABLE IF EXISTS notifikasi, evaluasi_nilai,
   evaluasi_pekerjaan, kriteria_evaluasi, pekerjaan_status_log, lampiran,
-  progres_log, pekerjaan_tahapan, pekerjaan, rencana_status_log, rencana_pekerjaan, proyek,
+  progres_log, pekerjaan_tahapan, pekerjaan, rencana_status_log, rencana_pekerjaan,
   pengaturan, tahapan, prioritas, jenis_pekerjaan, fungsi, users, divisi, roles;
 SET FOREIGN_KEY_CHECKS = 1;
 
@@ -47,6 +46,7 @@ CREATE TABLE users (
   email VARCHAR(150) NULL UNIQUE,
   password_hash VARCHAR(255) NOT NULL,
   aktif TINYINT(1) NOT NULL DEFAULT 1,
+  deleted_at DATETIME NULL DEFAULT NULL,
   last_login_at DATETIME NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -67,6 +67,7 @@ CREATE TABLE jenis_pekerjaan (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   kode VARCHAR(30) NOT NULL UNIQUE,
   nama VARCHAR(150) NOT NULL,
+  keterangan VARCHAR(255) NULL,
   awalan_nomor VARCHAR(30) NULL,
   aktif TINYINT(1) NOT NULL DEFAULT 1,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -98,27 +99,10 @@ CREATE TABLE pengaturan (
 ) ENGINE=InnoDB;
 
 -- 2. PERENCANAAN
-CREATE TABLE proyek (
-  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  kode VARCHAR(30) NOT NULL UNIQUE,
-  nama VARCHAR(200) NOT NULL,
-  deskripsi TEXT NULL,
-  tahun SMALLINT UNSIGNED NOT NULL,
-  periode_mulai DATE NOT NULL,
-  periode_selesai DATE NOT NULL,
-  target_jumlah INT UNSIGNED NULL,
-  status ENUM('draft','aktif','selesai','arsip') NOT NULL DEFAULT 'draft',
-  dibuat_oleh INT UNSIGNED NOT NULL,
-  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  CONSTRAINT chk_proyek_periode CHECK (periode_selesai >= periode_mulai),
-  CONSTRAINT fk_proyek_pembuat FOREIGN KEY (dibuat_oleh) REFERENCES users(id)
-) ENGINE=InnoDB;
-
 CREATE TABLE rencana_pekerjaan (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  proyek_id INT UNSIGNED NOT NULL,
   rencana_asal_id INT UNSIGNED NULL,
+  rencana VARCHAR(255) NULL,
   tipe_rencana ENUM('plan','extra','special') NOT NULL DEFAULT 'plan',
   tahun_plan SMALLINT UNSIGNED NULL,
   jangka ENUM('jangka_pendek','bulanan','tahunan') NOT NULL DEFAULT 'tahunan',
@@ -132,7 +116,7 @@ CREATE TABLE rencana_pekerjaan (
   media_permintaan ENUM('email','surat','whatsapp','lisan','rapat','hardcopy','lainnya') NULL,
   tgl_rencana_mulai DATE NOT NULL,
   durasi_hari SMALLINT UNSIGNED NOT NULL,
-  tgl_rencana_selesai DATE GENERATED ALWAYS AS (DATE_ADD(tgl_rencana_mulai, INTERVAL durasi_hari DAY)) STORED,
+  tgl_rencana_selesai DATE NOT NULL,
   pic_awal_id INT UNSIGNED NULL,
   status ENUM('draft','menunggu_review','revisi','disetujui','berjalan','selesai','dibatalkan') NOT NULL DEFAULT 'draft',
   alasan_batal VARCHAR(255) NULL,
@@ -141,9 +125,7 @@ CREATE TABLE rencana_pekerjaan (
   dibuat_oleh INT UNSIGNED NOT NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  INDEX idx_rencana_proyek (proyek_id),
   CONSTRAINT chk_rencana_durasi CHECK (durasi_hari > 0),
-  CONSTRAINT fk_rencana_proyek FOREIGN KEY (proyek_id) REFERENCES proyek(id),
   CONSTRAINT fk_rencana_asal FOREIGN KEY (rencana_asal_id) REFERENCES rencana_pekerjaan(id) ON DELETE SET NULL,
   CONSTRAINT fk_rencana_jenis FOREIGN KEY (jenis_id) REFERENCES jenis_pekerjaan(id),
   CONSTRAINT fk_rencana_fungsi FOREIGN KEY (fungsi_id) REFERENCES fungsi(id) ON DELETE SET NULL,
@@ -173,7 +155,6 @@ CREATE TABLE pekerjaan (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   kode VARCHAR(30) NOT NULL UNIQUE,
   idempotency_key CHAR(36) NULL UNIQUE,
-  proyek_id INT UNSIGNED NOT NULL,
   rencana_id INT UNSIGNED NULL,
   pekerjaan_induk_id INT UNSIGNED NULL,
   jenis_id INT UNSIGNED NOT NULL,
@@ -186,6 +167,7 @@ CREATE TABLE pekerjaan (
   media_permintaan ENUM('email','surat','whatsapp','lisan','rapat','hardcopy','lainnya') NULL,
   penanggung_jawab_id INT UNSIGNED NOT NULL,
   supervisor_id INT UNSIGNED NOT NULL,
+  evaluator_id INT UNSIGNED NULL,
   tgl_mulai DATE NOT NULL,
   deadline DATE NOT NULL,
   tgl_selesai_aktual DATE NULL,
@@ -202,7 +184,6 @@ CREATE TABLE pekerjaan (
   INDEX idx_pekerjaan_nomor (nomor_dokumen),
   CONSTRAINT chk_pekerjaan_progres CHECK (progres_terakhir BETWEEN 0 AND 100 AND progres_terverifikasi BETWEEN 0 AND 100),
   CONSTRAINT chk_pekerjaan_tanggal CHECK (deadline >= tgl_mulai),
-  CONSTRAINT fk_pekerjaan_proyek FOREIGN KEY (proyek_id) REFERENCES proyek(id),
   CONSTRAINT fk_pekerjaan_rencana FOREIGN KEY (rencana_id) REFERENCES rencana_pekerjaan(id) ON DELETE SET NULL,
   CONSTRAINT fk_pekerjaan_induk FOREIGN KEY (pekerjaan_induk_id) REFERENCES pekerjaan(id) ON DELETE SET NULL,
   CONSTRAINT fk_pekerjaan_jenis FOREIGN KEY (jenis_id) REFERENCES jenis_pekerjaan(id),
@@ -211,6 +192,7 @@ CREATE TABLE pekerjaan (
   CONSTRAINT fk_pekerjaan_prioritas FOREIGN KEY (prioritas_id) REFERENCES prioritas(id),
   CONSTRAINT fk_pekerjaan_pic FOREIGN KEY (penanggung_jawab_id) REFERENCES users(id),
   CONSTRAINT fk_pekerjaan_supervisor FOREIGN KEY (supervisor_id) REFERENCES users(id),
+  CONSTRAINT fk_pekerjaan_evaluator FOREIGN KEY (evaluator_id) REFERENCES users(id) ON DELETE SET NULL,
   CONSTRAINT fk_pekerjaan_pembuat FOREIGN KEY (dibuat_oleh) REFERENCES users(id)
 ) ENGINE=InnoDB;
 
@@ -320,25 +302,6 @@ CREATE TABLE evaluasi_nilai (
   CONSTRAINT fk_en_kriteria FOREIGN KEY (kriteria_id) REFERENCES kriteria_evaluasi(id)
 ) ENGINE=InnoDB;
 
-CREATE TABLE ringkasan_evaluasi (
-  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  proyek_id INT UNSIGNED NOT NULL,
-  jenis_periode ENUM('bulanan','tahunan') NOT NULL,
-  tahun SMALLINT UNSIGNED NOT NULL,
-  bulan TINYINT UNSIGNED NOT NULL DEFAULT 0,
-  jumlah_dievaluasi INT UNSIGNED NOT NULL DEFAULT 0,
-  rata_skor DECIMAL(5,2) NULL,
-  ringkasan TEXT NULL,
-  rekomendasi_perencanaan TEXT NULL,
-  dibuat_oleh INT UNSIGNED NOT NULL,
-  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  UNIQUE KEY uq_ringkasan_periode (proyek_id, jenis_periode, tahun, bulan),
-  CONSTRAINT chk_ringkasan_bulan CHECK (bulan BETWEEN 0 AND 12),
-  CONSTRAINT fk_ringkasan_proyek FOREIGN KEY (proyek_id) REFERENCES proyek(id) ON DELETE CASCADE,
-  CONSTRAINT fk_ringkasan_pembuat FOREIGN KEY (dibuat_oleh) REFERENCES users(id)
-) ENGINE=InnoDB;
-
 -- 5. NOTIFIKASI
 CREATE TABLE notifikasi (
   id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -410,25 +373,6 @@ SELECT
 FROM pekerjaan p
 JOIN users u ON u.id = p.penanggung_jawab_id
 JOIN users s ON s.id = p.supervisor_id;
-
--- VIEW 2: RINGKASAN ANGKA UNTUK DASHBOARD / LAPORAN PROYEK
-CREATE VIEW v_ringkasan_proyek AS
-SELECT
-  pr.id AS proyek_id,
-  pr.kode AS kode_proyek,
-  pr.nama AS nama_proyek,
-  pr.tahun,
-  COUNT(DISTINCT pk.id) AS target_pekerjaan,
-  COUNT(DISTINCT CASE WHEN pk.status='selesai' THEN pk.id END) AS jumlah_selesai,
-  COUNT(DISTINCT CASE WHEN pk.status IN ('belum_dimulai','berjalan','tertunda','menunggu_evaluasi') THEN pk.id END) AS jumlah_berjalan,
-  COUNT(DISTINCT CASE WHEN pk.status NOT IN ('selesai','dibatalkan') AND pk.deadline < CURDATE() THEN pk.id END) AS jumlah_terlambat,
-  COALESCE(ROUND(AVG(pk.progres_terverifikasi),2),0) AS rata_progres_terverifikasi,
-  COUNT(DISTINCT pk.penanggung_jawab_id) AS jumlah_staff,
-  ROUND(AVG(ev.skor_akhir),2) AS rata_rata_skor_evaluasi
-FROM proyek pr
-LEFT JOIN pekerjaan pk ON pk.proyek_id = pr.id
-LEFT JOIN evaluasi_pekerjaan ev ON ev.pekerjaan_id = pk.id
-GROUP BY pr.id, pr.kode, pr.nama, pr.tahun;
 
 -- ============================================================
 -- SELESAI. Jalankan file ini melalui phpMyAdmin > Import,

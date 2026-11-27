@@ -1,0 +1,420 @@
+.planner-module-monitoring {
+  display: contents;
+}
+
+.planner-monitoring-panel {
+  display: grid;
+  gap: 18px;
+}
+
+.planner-monitoring-method {
+  margin-top: 5px !important;
+  color: #78869a !important;
+  font-size: 9px !important;
+}
+
+.planner-monitoring-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.planner-monitoring-stats article {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 15px;
+  border: 1px solid #e8edf4;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.planner-monitoring-stats article > span {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 9px;
+}
+
+.planner-monitoring-stats article > div {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.planner-monitoring-stats article > div > span {
+  color: #536174;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.planner-monitoring-stats strong {
+  color: #172033;
+  font-size: 22px;
+  line-height: 1.15;
+}
+
+.planner-monitoring-stats small {
+  color: #8290a3;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.monitoring-stat-overdue > span {
+  color: #b94b42;
+  background: #fff0ee;
+}
+
+.monitoring-stat-upcoming > span {
+  color: #a76b12;
+  background: #fff7e6;
+}
+
+.monitoring-stat-active > span {
+  color: #2867a8;
+  background: #edf5ff;
+}
+
+.monitoring-stat-complete > span {
+  color: #23805a;
+  background: #eaf8f1;
+}
+
+.planner-monitoring-filters {
+  display: grid;
+  grid-template-columns: minmax(190px, 1.5fr) repeat(5, minmax(110px, 1fr)) auto auto;
+  align-items: end;
+  gap: 9px;
+  padding: 13px;
+  border: 1px solid #e8edf4;
+  border-radius: 11px;
+  background: #fbfcfe;
+}
+
+.planner-monitoring-filters > label:not(.planner-monitoring-search) {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+  color: #64748b;
+  font-size: 9px;
+  font-weight: 650;
+}
+
+.planner-monitoring-filters select {
+  width: 100%;
+  min-width: 0;
+  min-height: 35px;
+  padding: 7px 25px 7px 9px;
+  border: 1px solid #dce5ef;
+  border-radius: 7px;
+  outline: 0;
+  color: #334155;
+  background-color: #fff;
+  font: inherit;
+  font-size: 10px;
+}
+
+.planner-monitoring-filters select:focus,
+.planner-monitoring-search:focus-within {
+  border-color: #4a85dc;
+  box-shadow: 0 0 0 3px #3b82f61a;
+}
+
+.planner-monitoring-search {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 35px;
+  align-items: center;
+  gap: 7px;
+  padding: 0 9px;
+  border: 1px solid #dce5ef;
+  border-radius: 7px;
+  color: #7a8798;
+  background: #fff;
+}
+
+.planner-monitoring-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  color: #334155;
+  background: transparent;
+  font: inherit;
+  font-size: 10px;
+}
+
+.planner-monitoring-search input::placeholder {
+  color: #96a1af;
+}
+
+.planner-monitoring-filters > button,
+.planner-monitoring-detail-button {
+  display: inline-flex;
+  min-height: 35px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 1px solid #dce5ef;
+  border-radius: 7px;
+  color: #34445e;
+  background: #fff;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.planner-monitoring-filters > button:hover,
+.planner-monitoring-detail-button:hover {
+  border-color: #a9c1e8;
+  color: #24599e;
+  background: #f5f8fe;
+}
+
+.planner-monitoring-table-wrap {
+  width: 100%;
+  overflow: auto;
+  border: 1px solid #e8edf4;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.planner-monitoring-table {
+  width: 100%;
+  min-width: 1120px;
+  border-collapse: collapse;
+}
+
+.planner-monitoring-table th {
+  padding: 11px 12px;
+  border-bottom: 1px solid #e8edf4;
+  color: #778499;
+  background: #f8fafc;
+  font-size: 9px;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.planner-monitoring-table td {
+  padding: 12px;
+  border-bottom: 1px solid #edf1f5;
+  color: #455369;
+  font-size: 10px;
+  vertical-align: middle;
+}
+
+.planner-monitoring-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.planner-monitoring-table tbody tr:hover {
+  background: #fbfdff;
+}
+
+.planner-monitoring-table td strong {
+  color: #26354d;
+  font-size: 10px;
+}
+
+.planner-monitoring-table .monitoring-plan-title {
+  min-width: 180px;
+  max-width: 280px;
+  color: #34445e;
+  line-height: 1.5;
+}
+
+.planner-monitoring-progress {
+  display: grid;
+  min-width: 125px;
+  gap: 6px;
+}
+
+.planner-monitoring-progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.planner-monitoring-progress-label span {
+  color: #778499;
+  font-size: 9px;
+}
+
+.planner-monitoring-progress-label strong {
+  font-size: 9px !important;
+}
+
+.planner-monitoring-progress-track {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e9eef5;
+}
+
+.planner-monitoring-progress-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #4082cf;
+}
+
+.planner-monitoring-no-work {
+  color: #8390a1;
+  font-size: 9px;
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.planner-monitoring-detail-button {
+  min-height: 30px;
+  padding: 0 9px;
+}
+
+.planner-monitoring-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #7b8798;
+  font-size: 10px;
+}
+
+.planner-monitoring-pagination > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.planner-monitoring-pagination strong {
+  color: #34445e;
+  font-size: 10px;
+}
+
+.planner-monitoring-pagination button {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid #dce5ef;
+  border-radius: 7px;
+  color: #44546b;
+  background: #fff;
+  cursor: pointer;
+}
+
+.planner-monitoring-pagination button:disabled {
+  color: #aab4c1;
+  background: #f8fafc;
+  cursor: not-allowed;
+}
+
+.planner-monitoring-detail-section {
+  margin-top: 15px;
+  padding: 14px;
+  border: 1px solid #e8edf4;
+  border-radius: 10px;
+  background: #fbfcfe;
+}
+
+.planner-monitoring-detail-section > h3,
+.planner-monitoring-detail-status-heading h3 {
+  margin: 0 0 11px;
+  color: #334155;
+  font-size: 11px;
+}
+
+.planner-monitoring-detail-section .planner-plan-detail-grid {
+  margin: 0;
+}
+
+.planner-monitoring-detail-status-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.planner-monitoring-detail-status-heading h3 {
+  margin-bottom: 0;
+}
+
+.planner-monitoring-delay {
+  margin: 11px 0 0;
+  color: #607087;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.planner-monitoring-delay.is-overdue {
+  color: #b94b42;
+  font-weight: 650;
+}
+
+.planner-monitoring-status-note {
+  margin: 8px 0 0;
+  color: #64748b;
+  font-size: 10px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.planner-monitoring-status-note strong {
+  color: #475569;
+}
+
+.planner-plan-history.planner-monitoring-detail-section {
+  background: #fbfcfe;
+}
+
+.planner-plan-history.planner-monitoring-detail-section > h3 {
+  margin-bottom: 10px;
+}
+
+@media (max-width: 1250px) {
+  .planner-monitoring-filters {
+    grid-template-columns: repeat(4, minmax(120px, 1fr));
+  }
+
+  .planner-monitoring-search {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 850px) {
+  .planner-monitoring-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .planner-monitoring-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .planner-monitoring-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .planner-monitoring-search {
+    grid-column: 1 / -1;
+  }
+
+  .planner-monitoring-filters > button {
+    grid-column: span 1;
+    padding: 0 6px;
+    font-size: 9px;
+  }
+
+  .planner-monitoring-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

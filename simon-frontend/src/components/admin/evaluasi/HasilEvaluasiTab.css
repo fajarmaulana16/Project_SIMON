@@ -1,0 +1,30 @@
+.admin-evaluation-results-table {
+  min-width: 1280px;
+}
+
+.admin-evaluation-results-filters {
+  grid-template-columns: minmax(210px, 2fr) repeat(4, minmax(135px, 1fr)) auto;
+}
+
+.admin-evaluation-score {
+  color: #155eab;
+  font-size: 12px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.admin-evaluation-recommendation {
+  display: inline-block;
+  max-width: 240px;
+  color: #485970;
+  line-height: 1.45;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+
+@media (max-width: 900px) {
+  .admin-evaluation-results-filters {
+    grid-template-columns: repeat(3, minmax(140px, 1fr));
+  }
+}

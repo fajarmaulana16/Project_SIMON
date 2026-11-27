@@ -1,0 +1,359 @@
+.staff-history-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 0 0 22px;
+}
+
+.staff-history-heading h1 {
+  margin: 0 0 5px;
+  color: #14284d;
+  font-size: 25px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+}
+
+.staff-history-heading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.staff-history-filter-card,
+.staff-history-table-card {
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgb(15 35 70 / 5%);
+}
+
+.staff-history-filter-card {
+  margin-bottom: 16px;
+  padding: 17px 18px 18px;
+}
+
+.staff-history-filter-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e8edf4;
+  color: #14284d;
+}
+
+.staff-history-filter-heading h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.staff-history-filters {
+  display: grid;
+  grid-template-columns: minmax(210px, 1.4fr) repeat(3, minmax(140px, 1fr)) minmax(130px, auto);
+  align-items: end;
+  gap: 12px;
+  padding-top: 14px;
+}
+
+.staff-history-filters > label {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  color: #273b5d;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.staff-history-filters input,
+.staff-history-filters select {
+  width: 100%;
+  min-width: 0;
+  height: 39px;
+  padding: 0 10px;
+  border: 1px solid #d8e1ee;
+  border-radius: 8px;
+  outline: none;
+  color: #243653;
+  background: #fff;
+  font: inherit;
+  font-size: 12px;
+}
+
+.staff-history-filters input:focus,
+.staff-history-filters select:focus {
+  border-color: #4a87f5;
+  box-shadow: 0 0 0 3px rgb(37 99 235 / 10%);
+}
+
+.staff-history-input-with-icon {
+  position: relative;
+  display: block;
+}
+
+.staff-history-input-with-icon svg {
+  position: absolute;
+  top: 12px;
+  left: 10px;
+  color: #8190a8;
+  pointer-events: none;
+}
+
+.staff-history-input-with-icon input {
+  padding-left: 34px;
+}
+
+.staff-history-reset,
+.staff-history-view-button {
+  display: inline-flex;
+  min-height: 39px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 12px;
+  border: 1px solid #4f8df7;
+  border-radius: 8px;
+  color: #1762d2;
+  background: #fff;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.staff-history-reset:hover,
+.staff-history-view-button:hover {
+  background: #f2f7ff;
+}
+
+.staff-history-reset:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.staff-history-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.staff-history-table {
+  width: 100%;
+  min-width: 1380px;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+}
+
+.staff-history-table th {
+  padding: 13px 12px;
+  border-bottom: 1px solid #e3eaf3;
+  color: #273957;
+  background: #f4f7fb;
+  font-size: 10px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.staff-history-table td {
+  padding: 12px;
+  border-bottom: 1px solid #e9edf3;
+  color: #32425c;
+  font-size: 11px;
+  vertical-align: middle;
+}
+
+.staff-history-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.staff-history-table tbody tr:hover {
+  background: #fbfdff;
+}
+
+.staff-history-code {
+  color: #213b68;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.staff-history-task-name {
+  min-width: 170px;
+  max-width: 230px;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.staff-history-reported-progress {
+  color: #172f57;
+  white-space: nowrap;
+}
+
+.staff-history-badge {
+  display: inline-flex;
+  min-height: 25px;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 9px;
+  border-radius: 999px;
+  color: #475569;
+  background: #f1f5f9;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.staff-history-badge.is-blue {
+  color: #1d5fc4;
+  background: #eaf2ff;
+}
+
+.staff-history-badge.is-success {
+  color: #137347;
+  background: #e8f7ef;
+}
+
+.staff-history-badge.is-danger {
+  color: #a12620;
+  background: #fff0ef;
+}
+
+.staff-history-badge.is-neutral {
+  color: #64748b;
+  background: #f1f5f9;
+}
+
+.staff-history-badge.is-warning {
+  color: #9a5a00;
+  background: #fff5df;
+}
+
+.staff-history-view-button {
+  min-height: 34px;
+  padding: 0 9px;
+  font-size: 10px;
+}
+
+.staff-history-state {
+  display: flex;
+  min-height: 170px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  color: #64748b;
+  font-size: 12px;
+  text-align: center;
+}
+
+.staff-history-state strong {
+  color: #243653;
+  font-size: 13px;
+}
+
+.staff-history-state.is-error {
+  color: #a12620;
+}
+
+.staff-history-state button {
+  margin-top: 4px;
+  padding: 8px 13px;
+  border: 0;
+  border-radius: 7px;
+  color: #fff;
+  background: #2563eb;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.staff-history-pagination {
+  display: flex;
+  min-height: 54px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 9px 14px;
+  border-top: 1px solid #e8edf4;
+  color: #65748b;
+  font-size: 11px;
+}
+
+.staff-history-pagination > label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.staff-history-pagination select {
+  height: 31px;
+  padding: 0 8px;
+  border: 1px solid #d8e1ee;
+  border-radius: 7px;
+  color: #243653;
+  background: #fff;
+}
+
+.staff-history-range {
+  margin-left: auto;
+}
+
+.staff-history-page-buttons {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.staff-history-page-buttons button {
+  width: 31px;
+  height: 31px;
+  border: 1px solid #d8e1ee;
+  border-radius: 7px;
+  color: #245cba;
+  background: #fff;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.staff-history-page-buttons button:disabled {
+  color: #a8b3c2;
+  cursor: not-allowed;
+}
+
+.staff-history-page-buttons span {
+  min-width: 42px;
+  text-align: center;
+}
+
+@media (max-width: 1100px) {
+  .staff-history-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .staff-history-heading {
+    align-items: flex-start;
+  }
+
+  .staff-history-heading h1 {
+    font-size: 22px;
+  }
+
+  .staff-history-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .staff-history-pagination {
+    flex-wrap: wrap;
+  }
+
+  .staff-history-range {
+    order: 3;
+    width: 100%;
+    margin: 0;
+  }
+}

@@ -1,0 +1,451 @@
+.staff-progress-history-detail {
+  padding-top: 0;
+}
+
+.staff-progress-back-button {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 16px;
+  padding: 0 11px;
+  border: 1px solid #d7e4f8;
+  border-radius: 8px;
+  color: #245cba;
+  background: #fff;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.staff-progress-detail-heading {
+  margin-bottom: 17px;
+}
+
+.staff-progress-detail-code {
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.staff-progress-detail-heading h1 {
+  margin: 4px 0;
+  color: #172b50;
+  font-size: 23px;
+  letter-spacing: -0.3px;
+}
+
+.staff-progress-detail-heading p,
+.staff-progress-timeline-heading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.staff-progress-job-card,
+.staff-progress-timeline-section {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgb(15 35 70 / 5%);
+}
+
+.staff-progress-job-card {
+  margin-bottom: 18px;
+  padding: 17px 18px;
+}
+
+.staff-progress-job-card h2,
+.staff-progress-timeline-heading h2 {
+  margin: 0;
+  color: #243653;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.staff-progress-job-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px 20px;
+  margin-top: 16px;
+}
+
+.staff-progress-detail-field {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+}
+
+.staff-progress-detail-field > span:first-child {
+  color: #75839a;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.staff-progress-detail-field > strong {
+  overflow-wrap: anywhere;
+  color: #273957;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.staff-progress-timeline-section {
+  padding: 18px;
+}
+
+.staff-progress-timeline-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.staff-progress-timeline-heading p {
+  margin-top: 4px;
+  font-size: 11px;
+}
+
+.staff-progress-timeline {
+  position: relative;
+  display: grid;
+  gap: 17px;
+  margin: 0;
+  padding: 0 0 0 24px;
+  list-style: none;
+}
+
+.staff-progress-timeline::before {
+  position: absolute;
+  top: 10px;
+  bottom: 12px;
+  left: 7px;
+  width: 2px;
+  background: #dbe5f2;
+  content: "";
+}
+
+.staff-progress-timeline-item {
+  position: relative;
+  min-width: 0;
+}
+
+.staff-progress-timeline-marker {
+  position: absolute;
+  z-index: 1;
+  top: 18px;
+  left: -23px;
+  width: 14px;
+  height: 14px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #94a3b8;
+  box-shadow: 0 0 0 1px #cbd5e1;
+}
+
+.staff-progress-timeline-item.is-success .staff-progress-timeline-marker {
+  background: #22a067;
+  box-shadow: 0 0 0 1px #a8dfc2;
+}
+
+.staff-progress-timeline-item.is-warning .staff-progress-timeline-marker {
+  background: #e7a11a;
+  box-shadow: 0 0 0 1px #f4d18a;
+}
+
+.staff-progress-timeline-item.is-danger .staff-progress-timeline-marker {
+  background: #dc4b45;
+  box-shadow: 0 0 0 1px #f0aaa7;
+}
+
+.staff-progress-timeline-card {
+  min-width: 0;
+  padding: 15px 16px;
+  border: 1px solid #e5eaf1;
+  border-left: 3px solid #cbd5e1;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.is-success .staff-progress-timeline-card {
+  border-left-color: #22a067;
+}
+
+.is-warning .staff-progress-timeline-card {
+  border-left-color: #e7a11a;
+}
+
+.is-danger .staff-progress-timeline-card {
+  border-left-color: #dc4b45;
+}
+
+.staff-progress-timeline-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.staff-progress-timeline-card-heading > div {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.staff-progress-timeline-percent {
+  color: #172f57;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.staff-progress-timeline-card-heading > div > span {
+  color: #68778c;
+  font-size: 11px;
+}
+
+.staff-progress-timeline-badge,
+.staff-history-badge {
+  display: inline-flex;
+  min-height: 25px;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 9px;
+  border-radius: 999px;
+  color: #475569;
+  background: #f1f5f9;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.staff-progress-timeline-badge.is-warning,
+.staff-history-badge.is-warning {
+  color: #9a5a00;
+  background: #fff5df;
+}
+
+.staff-progress-timeline-badge.is-success,
+.staff-history-badge.is-success {
+  color: #137347;
+  background: #e8f7ef;
+}
+
+.staff-progress-timeline-badge.is-danger,
+.staff-history-badge.is-danger {
+  color: #a12620;
+  background: #fff0ef;
+}
+
+.staff-progress-timeline-badge.is-blue,
+.staff-history-badge.is-blue {
+  color: #1d5fc4;
+  background: #eaf2ff;
+}
+
+.staff-progress-timeline-badge.is-neutral,
+.staff-history-badge.is-neutral {
+  color: #64748b;
+  background: #f1f5f9;
+}
+
+.staff-progress-timeline-meta,
+.staff-progress-review-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 10px;
+  color: #68778c;
+  font-size: 10px;
+}
+
+.staff-progress-timeline-meta span,
+.staff-progress-review-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.staff-progress-timeline-content {
+  display: grid;
+  gap: 12px;
+  margin-top: 15px;
+  padding-top: 13px;
+  border-top: 1px solid #edf1f6;
+}
+
+.staff-progress-timeline-label {
+  color: #75839a;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.staff-progress-timeline-content p,
+.staff-progress-timeline-attachments > p,
+.staff-progress-return-note p {
+  margin: 5px 0 0;
+  color: #40516b;
+  font-size: 11px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.staff-progress-timeline-content .staff-progress-note {
+  padding: 10px;
+  border-radius: 7px;
+  background: #f8fafc;
+}
+
+.staff-progress-review {
+  margin-top: 13px;
+  padding-top: 12px;
+  border-top: 1px solid #edf1f6;
+}
+
+.staff-progress-return-note {
+  margin-top: 11px;
+  padding: 10px;
+  border: 1px solid #f5d2d0;
+  border-radius: 8px;
+  background: #fff8f7;
+}
+
+.staff-progress-return-note strong {
+  color: #9f312c;
+  font-size: 10px;
+}
+
+.staff-progress-timeline-attachments {
+  margin-top: 13px;
+}
+
+.staff-progress-timeline-attachments ul {
+  display: grid;
+  gap: 7px;
+  margin: 7px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.staff-progress-timeline-attachments li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 9px;
+  border: 1px solid #e8edf4;
+  border-radius: 7px;
+  color: #40516b;
+  font-size: 11px;
+}
+
+.staff-progress-timeline-attachments li > span {
+  overflow-wrap: anywhere;
+}
+
+.staff-progress-timeline-attachments li > svg {
+  flex: 0 0 auto;
+  color: #5478b7;
+}
+
+.staff-progress-timeline-attachments li button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  padding: 6px 9px;
+  border: 1px solid #d7e4f8;
+  border-radius: 7px;
+  color: #245cba;
+  background: #fff;
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.staff-progress-download-error {
+  margin: 0 0 12px;
+  color: #a12620;
+  font-size: 12px;
+}
+
+.staff-progress-detail-state {
+  display: flex;
+  min-height: 150px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 22px;
+  color: #64748b;
+  font-size: 12px;
+  text-align: center;
+}
+
+.staff-progress-detail-state strong {
+  color: #243653;
+  font-size: 13px;
+}
+
+.staff-progress-detail-state.is-error {
+  color: #a12620;
+}
+
+.staff-progress-detail-state button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 3px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 7px;
+  color: #fff;
+  background: #2563eb;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 950px) {
+  .staff-progress-job-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .staff-progress-history-detail {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .staff-progress-detail-heading h1 {
+    font-size: 20px;
+  }
+
+  .staff-progress-job-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .staff-progress-job-card,
+  .staff-progress-timeline-section {
+    padding: 14px;
+  }
+
+  .staff-progress-timeline {
+    padding-left: 21px;
+  }
+
+  .staff-progress-timeline-marker {
+    left: -20px;
+  }
+
+  .staff-progress-timeline-card {
+    padding: 12px;
+  }
+
+  .staff-progress-timeline-card-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

@@ -1,12 +1,15 @@
 
 import { useState } from "react";
-import Login from "./Login";
-import DashboardAdmin from "./pages/DashboardAdmin";
-import PlannerDashboard from "./pages/PlannerDashboard";
-import { EvaluatorDashboard, SupervisorDashboard } from "./pages/RoleDashboard";
-import StaffDashboard from "./pages/StaffDashboard";
+import Login from "./pages/auth/Login/Login";
+import AdminLayout from "./components/layouts/AdminLayout";
+import PlannerDashboard from "./pages/planner/Dashboard/PlannerDashboard";
+import EvaluatorDashboard from "./pages/evaluator/Dashboard/EvaluatorDashboard";
+import SupervisorDashboard from "./pages/supervisor/Dashboard/SupervisorDashboard";
+import StaffDashboard from "./pages/staff/Dashboard/StaffDashboard";
+import useConfirm from "./hooks/useConfirm";
 
 export default function App() {
+  const confirm = useConfirm();
   const [session, setSession] = useState(() => {
     try {
       const saved = sessionStorage.getItem("simon_session");
@@ -31,7 +34,15 @@ export default function App() {
     setSession(newSession);
   }
 
-  function handleLogout() {
+  async function handleLogout() {
+    const accepted = await confirm({
+      variant: "warning",
+      title: "Keluar dari SIMON?",
+      description: "Sesi Anda akan diakhiri dan Anda harus masuk kembali.",
+      cancelText: "Tetap di sini",
+      confirmText: "Ya, Keluar",
+    });
+    if (!accepted) return;
     sessionStorage.removeItem("simon_session");
     setSession(null);
   }
@@ -45,7 +56,7 @@ export default function App() {
   ).toLowerCase();
 
   if (role === "admin" || role.includes("administrator")) {
-    return <DashboardAdmin onLogout={handleLogout} session={session} />;
+    return <AdminLayout onLogout={handleLogout} session={session} />;
   }
 
   if (role === "planner") {

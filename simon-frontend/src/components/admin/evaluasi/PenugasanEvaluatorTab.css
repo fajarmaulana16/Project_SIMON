@@ -1,0 +1,23 @@
+.admin-evaluation-assignment-table {
+  min-width: 1280px;
+}
+
+.admin-evaluation-code {
+  color: #355a91;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.admin-evaluation-work-name {
+  display: inline-block;
+  min-width: 150px;
+  max-width: 240px;
+  color: #26354d;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.admin-evaluation-muted {
+  color: #8a96a8;
+  font-style: italic;
+}

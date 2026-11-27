@@ -1,0 +1,58 @@
+.admin-evaluation-page {
+  min-width: 0;
+  padding: 22px 26px 30px;
+  color: #172033;
+}
+
+.admin-evaluation-tabs {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 14px;
+  padding: 5px;
+  border: 1px solid #e3e9f1;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.admin-evaluation-tabs button {
+  display: inline-flex;
+  min-height: 39px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 8px;
+  color: #5b687c;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.admin-evaluation-tabs button:hover {
+  color: #1d4ed8;
+  background: #f5f8ff;
+}
+
+.admin-evaluation-tabs button.is-active {
+  color: #1d4ed8;
+  background: #eaf1ff;
+}
+
+@media (max-width: 700px) {
+  .admin-evaluation-page {
+    padding: 18px 14px 24px;
+  }
+
+  .admin-evaluation-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-evaluation-tabs button {
+    padding: 8px;
+    font-size: 12px;
+  }
+}

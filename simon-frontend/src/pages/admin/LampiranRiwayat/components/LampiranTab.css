@@ -1,0 +1,76 @@
+.audit-file-name {
+  display: flex;
+  min-width: 180px;
+  align-items: center;
+  gap: 9px;
+}
+
+.audit-file-icon {
+  display: grid;
+  width: 34px;
+  height: 36px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 8px;
+}
+
+.audit-file-icon.is-pdf {
+  color: #c2413b;
+  background: #fff0ef;
+}
+
+.audit-file-icon.is-excel {
+  color: #16804a;
+  background: #eaf8ef;
+}
+
+.audit-file-icon.is-word {
+  color: #2563eb;
+  background: #edf4ff;
+}
+
+.audit-file-icon.is-image {
+  color: #7c3aed;
+  background: #f3edff;
+}
+
+.audit-file-icon.is-other {
+  color: #64748b;
+  background: #f1f5f9;
+}
+
+.audit-file-name > span:last-child {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.audit-file-name strong {
+  max-width: 260px;
+  overflow: hidden;
+  color: #26354d;
+  font-size: 12px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.audit-file-name small {
+  color: #77859a;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+}
+
+.audit-attachments-table th:first-child,
+.audit-attachments-table td:first-child,
+.audit-history-table th:first-child,
+.audit-history-table td:first-child {
+  width: 48px;
+}
+
+@media (max-width: 700px) {
+  .audit-filter-actions {
+    align-items: center;
+  }
+}

@@ -1,0 +1,38 @@
+.admin-evaluation-assignment-modal {
+  width: min(590px, 100%);
+}
+
+.admin-evaluation-assignment-note {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  color: #315a91;
+  background: #f3f8ff;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.admin-evaluation-assignment-select {
+  margin-top: 20px;
+}
+
+.admin-evaluation-assignment-select > span:first-child {
+  font-size: 11px;
+}
+
+.admin-evaluation-assignment-select select {
+  height: 42px;
+  font-size: 12px;
+}
+
+.admin-evaluation-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.admin-evaluation-modal-error {
+  margin: 0 0 13px;
+}

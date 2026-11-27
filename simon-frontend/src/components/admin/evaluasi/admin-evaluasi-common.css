@@ -1,0 +1,526 @@
+.admin-evaluation-panel {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e3e9f1;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgb(15 23 42 / 4%);
+}
+
+.admin-evaluation-panel-heading,
+.admin-evaluation-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.admin-evaluation-panel-heading {
+  padding: 18px 20px 16px;
+  border-bottom: 1px solid #edf1f6;
+}
+
+.admin-evaluation-panel-heading h3 {
+  margin: 0 0 5px;
+  color: #172033;
+  font-size: 16px;
+  font-weight: 720;
+}
+
+.admin-evaluation-panel-heading p {
+  margin: 0;
+  color: #65748b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.admin-evaluation-total {
+  flex: 0 0 auto;
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: #375a96;
+  background: #eef4ff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.admin-evaluation-filters {
+  display: grid;
+  grid-template-columns: minmax(220px, 2fr) repeat(3, minmax(145px, 1fr)) auto;
+  align-items: end;
+  gap: 11px;
+  padding: 15px 20px;
+  border-bottom: 1px solid #edf1f6;
+  background: #fbfcfe;
+}
+
+.admin-evaluation-field {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+}
+
+.admin-evaluation-field > span:first-child,
+.admin-evaluation-pagination-meta label > span {
+  color: #56657a;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.admin-evaluation-field input,
+.admin-evaluation-field select,
+.admin-evaluation-pagination select {
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid #dce4ee;
+  border-radius: 8px;
+  outline: none;
+  color: #26354d;
+  background: #fff;
+  font: inherit;
+  font-size: 11px;
+}
+
+.admin-evaluation-field input:focus,
+.admin-evaluation-field select:focus,
+.admin-evaluation-pagination select:focus {
+  border-color: #7aa4ee;
+  box-shadow: 0 0 0 3px rgb(37 99 235 / 10%);
+}
+
+.admin-evaluation-search-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.admin-evaluation-search-control > svg {
+  position: absolute;
+  left: 10px;
+  color: #8290a4;
+  pointer-events: none;
+}
+
+.admin-evaluation-search-control input {
+  padding-left: 34px;
+}
+
+.admin-evaluation-filter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-evaluation-button {
+  display: inline-flex;
+  min-height: 35px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 1px solid #dbe3ee;
+  border-radius: 8px;
+  color: #34445d;
+  background: #fff;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.admin-evaluation-button:hover:not(:disabled) {
+  border-color: #b7cdf4;
+  color: #1d4ed8;
+  background: #f5f8ff;
+}
+
+.admin-evaluation-button.is-primary {
+  border-color: #2563eb;
+  color: #fff;
+  background: #2563eb;
+}
+
+.admin-evaluation-button.is-primary:hover:not(:disabled) {
+  border-color: #1d4ed8;
+  background: #1d4ed8;
+}
+
+.admin-evaluation-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.admin-evaluation-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.admin-evaluation-table {
+  width: 100%;
+  min-width: 1080px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-evaluation-table th {
+  padding: 12px 13px;
+  border-bottom: 1px solid #e8edf4;
+  color: #65748b;
+  background: #f8fafc;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.admin-evaluation-table td {
+  padding: 12px 13px;
+  border-bottom: 1px solid #edf1f6;
+  color: #34445d;
+  font-size: 11px;
+  vertical-align: middle;
+}
+
+.admin-evaluation-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.admin-evaluation-table tbody tr:hover {
+  background: #fbfdff;
+}
+
+.admin-evaluation-table-state {
+  height: 92px;
+  color: #77859a !important;
+  text-align: center;
+}
+
+.admin-evaluation-job-cell,
+.admin-evaluation-person-cell {
+  display: grid;
+  min-width: 125px;
+  gap: 4px;
+}
+
+.admin-evaluation-job-cell strong,
+.admin-evaluation-person-cell strong {
+  color: #26354d;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.admin-evaluation-job-cell small,
+.admin-evaluation-person-cell small {
+  color: #77859a;
+  font-size: 10px;
+}
+
+.admin-evaluation-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.admin-evaluation-status {
+  display: inline-flex;
+  min-height: 23px;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.admin-evaluation-status.is-unassigned {
+  border-color: #e2e8f0;
+  color: #526178;
+  background: #f1f5f9;
+}
+
+.admin-evaluation-status.is-assigned {
+  border-color: #bfdbfe;
+  color: #1d4ed8;
+  background: #eff6ff;
+}
+
+.admin-evaluation-status.is-complete {
+  border-color: #a7f3d0;
+  color: #047857;
+  background: #ecfdf5;
+}
+
+.admin-evaluation-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 12px 20px 0;
+  padding: 10px 12px;
+  border: 1px solid #f1c5c5;
+  border-radius: 8px;
+  color: #9c2525;
+  background: #fff6f6;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.admin-evaluation-error span {
+  flex: 1;
+}
+
+.admin-evaluation-error button {
+  border: 0;
+  color: #24599e;
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-evaluation-pagination {
+  padding: 12px 20px;
+  border-top: 1px solid #edf1f6;
+}
+
+.admin-evaluation-pagination-meta,
+.admin-evaluation-pagination-meta label,
+.admin-evaluation-page-controls {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.admin-evaluation-pagination-meta {
+  flex-wrap: wrap;
+  color: #65748b;
+  font-size: 10px;
+}
+
+.admin-evaluation-pagination-meta strong {
+  color: #34445d;
+}
+
+.admin-evaluation-pagination-meta label {
+  gap: 7px;
+}
+
+.admin-evaluation-pagination select {
+  width: auto;
+  height: 31px;
+  padding: 0 8px;
+}
+
+.admin-evaluation-page-controls {
+  flex: 0 0 auto;
+  color: #65748b;
+  font-size: 10px;
+}
+
+.admin-evaluation-page-controls button {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  border: 1px solid #dbe3ee;
+  border-radius: 8px;
+  color: #34445d;
+  background: #fff;
+  cursor: pointer;
+}
+
+.admin-evaluation-page-controls button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.admin-evaluation-page-controls button:hover:not(:disabled) {
+  border-color: #b7cdf4;
+  color: #1d4ed8;
+  background: #f5f8ff;
+}
+
+.admin-evaluation-modal-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(15 23 42 / 52%);
+}
+
+.admin-evaluation-modal {
+  width: min(760px, 100%);
+  max-height: min(88vh, 900px);
+  overflow: auto;
+  border: 1px solid #e1e7ef;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgb(15 23 42 / 22%);
+}
+
+.admin-evaluation-modal-heading {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 17px 20px;
+  border-bottom: 1px solid #edf1f6;
+  background: #fff;
+}
+
+.admin-evaluation-modal-heading h3 {
+  margin: 0 0 5px;
+  color: #172033;
+  font-size: 17px;
+}
+
+.admin-evaluation-modal-heading p {
+  margin: 0;
+  color: #65748b;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.admin-evaluation-modal-close {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #dbe3ee;
+  border-radius: 8px;
+  color: #526178;
+  background: #fff;
+  cursor: pointer;
+}
+
+.admin-evaluation-modal-close:hover {
+  color: #1d4ed8;
+  background: #f5f8ff;
+}
+
+.admin-evaluation-modal-body {
+  padding: 19px 20px 22px;
+}
+
+.admin-evaluation-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+  margin: 0;
+}
+
+.admin-evaluation-detail-grid > div {
+  min-width: 0;
+}
+
+.admin-evaluation-detail-grid dt {
+  margin-bottom: 5px;
+  color: #68778c;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.admin-evaluation-detail-grid dd {
+  margin: 0;
+  color: #26354d;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.admin-evaluation-modal-section-title {
+  margin: 20px 0 10px;
+  color: #26354d;
+  font-size: 13px;
+  font-weight: 720;
+}
+
+.admin-evaluation-inline-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px solid #f3d28a;
+  border-radius: 8px;
+  color: #855b0d;
+  background: #fffbeb;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.admin-evaluation-modal-text {
+  margin: 0;
+  color: #34445d;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.admin-evaluation-modal-state {
+  padding: 15px 0;
+  color: #718096;
+  font-size: 12px;
+}
+
+.is-spinning {
+  animation: admin-evaluation-spin 1s linear infinite;
+}
+
+@keyframes admin-evaluation-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 900px) {
+  .admin-evaluation-filters {
+    grid-template-columns: repeat(3, minmax(140px, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .admin-evaluation-panel-heading,
+  .admin-evaluation-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-evaluation-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 13px;
+  }
+
+  .admin-evaluation-search,
+  .admin-evaluation-filter-actions {
+    grid-column: 1 / -1;
+  }
+
+  .admin-evaluation-page-controls {
+    align-self: flex-end;
+  }
+
+  .admin-evaluation-modal-backdrop {
+    padding: 9px;
+  }
+
+  .admin-evaluation-modal-heading,
+  .admin-evaluation-modal-body {
+    padding: 15px;
+  }
+
+  .admin-evaluation-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
